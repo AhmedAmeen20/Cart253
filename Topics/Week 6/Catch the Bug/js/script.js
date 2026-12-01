@@ -28,25 +28,25 @@ let bugDelay = maximumBugDelay;
  * Create the canvas
 */
 function setup() {
-    createCanvas(600, 600);
+  createCanvas(600, 600);
 
-    setTimeout(addBug, bugDelay);
+  setTimeout(addBug, bugDelay);
 }
 
 /**
  * Adds a bug to the array, updates the timer to get faster
  */
 function addBug() {
-    // Create and add a bug
-    const bug = createBug();
-    bugs.push(bug);
+  // Create and add a bug
+  const bug = createBug();
+  bugs.push(bug);
 
-    // Reduce the delay
-    bugDelay -= random(0, 100);
-    // Constrain it (so they don't come TOO fast)
-    bugDelay = constrain(bugDelay, minimumBugDelay, maximumBugDelay);
-    // Set the new timeout
-    setTimeout(addBug, bugDelay);
+  // Reduce the delay
+  bugDelay -= random(0, 100);
+  // Constrain it (so they don't come TOO fast)
+  bugDelay = constrain(bugDelay, minimumBugDelay, maximumBugDelay);
+  // Set the new timeout
+  setTimeout(addBug, bugDelay);
 }
 
 /**
@@ -54,36 +54,36 @@ function addBug() {
  * canvas and move down
  */
 function createBug() {
-    const bug = {
-        x: random(0, width),
-        y: -100,
-        velocity: {
-            x: 0,
-            y: random(2, 10)
-        },
-        size: random(15, 40),
-        fill: "#445566"
-    };
-    return bug;
+  const bug = {
+    x: random(0, width),
+    y: -100,
+    velocity: {
+      x: 0,
+      y: random(2, 10)
+    },
+    size: random(15, 40),
+    fill: "#445566"
+  };
+  return bug;
 }
 
 /**
  * Move and display the bugs
 */
 function draw() {
-    background("#ddeeff");
-    extSize(20);
-    textAlign(LEFT, TOP);
-    text("HP: " + HP, 10, 10);
+  background("#ddeeff");
+  extSize(20);
+  textAlign(LEFT, TOP);
+  text("HP: " + HP, 10, 10);
 
   checkOverlap(user, bugs);
   drawHover();
-    moveHover();
+  moveHover();
 
-    for (let bug of bugs) {
-        moveBug(bug);
-        drawBug(bug);
-    }
+  for (let bug of bugs) {
+    moveBug(bug);
+    drawBug(bug);
+  }
 
 }
 
@@ -92,19 +92,19 @@ function draw() {
  * Moves a bug according to its velocity
  */
 function moveBug(bug) {
-    bug.x += bug.velocity.x;
-    bug.y += bug.velocity.y;
+  bug.x += bug.velocity.x;
+  bug.y += bug.velocity.y;
 }
 
 /**
  * Draws a bug according to its properties
  */
 function drawBug(bug) {
-    push();
-    noStroke();
-    fill(bug.fill);
-    ellipse(bug.x, bug.y, bug.size);
-    pop();
+  push();
+  noStroke();
+  fill(bug.fill);
+  ellipse(bug.x, bug.y, bug.size);
+  pop();
 }
 function drawHover(user) {
   push();
@@ -117,14 +117,14 @@ function drawHover(user) {
 }
 
 function checkOverlap(bug) {
-    const d = dist(user.x, user.y, bug.x, bug.y);
-  const overlap = (d < user.size/2 + bug.size/2);
-  
-  return overlap;
-  }
+  const d = dist(user.x, user.y, bug.x, bug.y);
+  const overlap = (d < user.size / 2 + bug.size / 2);
 
-function scoreIncrease(overlap) {
-  if (overlap) {
+  return overlap;
+}
+
+function scoreIncrease() {
+  if (checkOverlap) {
     score += 1;
 
   }
