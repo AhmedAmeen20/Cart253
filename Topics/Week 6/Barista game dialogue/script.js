@@ -12,11 +12,12 @@
 const speech = [
   "Uhh...",
   "Hi! Can i get 1 coffee please?",
-  "Of course! Would you like black coffee, coffe with milk, or flavored coffee?",
+  "Of course! Would you like black coffee, coffee with milk, or flavored coffee?",
   "I'll have a coffee please.",
   "Ok so black coffee got it. would you like drip coffee or an americano?",
-  "No i don't want black coffee, i want coffee man also medium to go.",
-  "Would youo like milk with it?",
+  "No i don't want black coffee",
+  "i want coffee man also medium to go.",
+  "Would you like milk with it?",
   "Like no man, i said i want coffee? Where is your manager you clearly don't know.",
   "Sorry sir but i'm the only one working today, if you please explain to me what you want.",
   "Goodness gracious, you know what forget it. Can i have a strawberry matcha with oatmilk? extra strawberry puree please.",
@@ -54,7 +55,7 @@ function setup() {
  */
 function draw() {
   image(cafeImage, 0, 0);
-  
+
   // Display Marc Anthony and his dialog
   showDialog();
 }
@@ -70,14 +71,14 @@ function showDialog() {
   strokeWeight(3);
   rect(box.x, box.y, box.width, box.height);
   pop();
-  
+
   // The text
   // Note how we're using extra arguments in text() to specify
   // the dimensions we want the text to wrap inside, including
   // using the padding of the dialog box
   push();
   fill(255);
-  textSize(18);
+  textSize(14);
   text(speech[speechIndex], box.x + box.padding, box.y + box.padding, box.width - 2 * box.padding, box.height - 2 * box.padding);
   pop();
 }
