@@ -93,10 +93,11 @@ let correctTemp;
 let correctMilk;
 let bg = undefined;
 let table
-let orderRecieved = []
 
 /// step 1
 function generateOrder() {
+  // order is the constant that has all the necessary ingredients to make a drink
+  // and it is randomized
   const order = {
     drink: random(drinks),
     syrup: random(syrups),
@@ -105,8 +106,6 @@ function generateOrder() {
   }
   // orderRecieved.push(order)
   console.log(order)
-  return order
-  console.log(orderRecieved)
 }
 
 async function setup() {
@@ -117,8 +116,6 @@ async function setup() {
   table = loadImage('assets/images/table.png')
   // Create the ball
   generateOrder();
-  let generate = generateOrder()
-  orderRecieved.push(generate)
 }
 
 function draw() {
@@ -140,48 +137,50 @@ function draw() {
 
 
 function mousePressed() {
-
+  //this presses the ingredients and puts it in your hand
   selectIngredient()
-
+  //this gives the customer the order and makes sure its the right one
   selectCustomer()
 
 }
 function selectIngredient() {
-
-  let currentOrder = orderRecieved[orderRecieved.length]
+  //checks if the selected ingredient is the same one as the one the customer wanted
   for (let drinkChoice of drinks) {
     if (checkOverlap(drinkChoice)) {
+      // if (drinkChoice === ) {
+      //   console.log("you chose the right drink!")
       console.log(drinkChoice.name)
-      if (drinkChoice === currentOrder.drink) {
-        console.log("you chose the right drink!")
-      }
+    }
 
+  };
+
+
+  for (let syru of syrups) {
+    //checks if the selected ingredient is the same one as the one the customer wanted
+    if (checkOverlap(syru)) {
+
+      console.log(syru.name)
     };
 
 
-    for (let syru of syrups) {
-      if (checkOverlap(syru)) {
-
-        console.log(syru.name)
-      };
-
-
-    }
-
-    for (let temp of temperatures) {
-      if (checkOverlap(temp)) {
-        console.log(temp.name)
-      }
-    }
-    for (let milk of milks) {
-      if (checkOverlap(milk)) {
-        console.log(milk.name)
-      }
-    }
-
-
   }
+
+  for (let temp of temperatures) {
+    //checks if the selected ingredient is the same one as the one the customer wanted
+    if (checkOverlap(temp)) {
+      console.log(temp.name)
+    }
+  }
+  for (let milk of milks) {
+    //checks if the selected ingredient is the same one as the one the customer wanted
+    if (checkOverlap(milk)) {
+      console.log(milk.name)
+    }
+  }
+
+
 }
+
 
 
 function selectCustomer() {
