@@ -114,3 +114,17 @@ https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%205/obstacle%20cou
 https://ahmedameen20.github.io/Cart253/Topics/Week%205/Street%20lights%20flickerig/
 
 https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%205/Street%20lights%20flickerig/js/script.js
+
+## Annoying Customer!
+![Project Screenshot](images/cafe.png)
+
+https://ahmedameen20.github.io/Cart253/Topics/Week%206/Barista%20game%20dialogue/
+
+https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%206/Barista%20game%20dialogue/js/script.js
+
+## Giraffes Back
+![Project Screenshot](images/girrafe.png)
+
+https://ahmedameen20.github.io/Cart253/Topics/Week%206/Girrafe's%20back/
+
+https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%206/Girrafe's%20back/js/script.js
