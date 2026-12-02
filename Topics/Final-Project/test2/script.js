@@ -70,43 +70,140 @@ const cow = {
   fill: "white"
 
 };
+const oat = {
+  name: "oat milk",
+  x: 200,
+  y: 370,
+  size: 40,
+  fill: "yellow"
 
+};
 
+const hand = {
+  drink: undefined,
+  syrup: undefined,
+  temperature: undefined,
+  milk: undefined,
+}
 
 const customer = {
-  x: 430,
-  y: 160,
+  x: 650,
+  y: 260,
   size: 200,
   fill: "pink",
   name: "omar",
 };
-
 drinks = [coffee, tea];
 syrups = [caramel, hazelnut];
 temperatures = [ice, hot];
-milks = [cow];
+milks = [cow, oat];
 customers = [customer];
-// let correctOrder;
+let order = undefined
 let correctDrink
 let correctSyrup
 let correctTemp;
 let correctMilk;
 let bg = undefined;
 let table
+let money = 1000;
+const orderDisplayDuration = 5000;
+let orderDisplayStartedAt = 0;
+let box = {
+  x: 250,
+  y: 147,
+  width: 300,
+  height: 125,
+
+};
 
 /// step 1
 function generateOrder() {
   // order is the constant that has all the necessary ingredients to make a drink
   // and it is randomized
-  const order = {
-    drink: random(drinks),
-    syrup: random(syrups),
-    temperature: random(temperatures),
-    milk: random(milks),
+
+  order = {
+    drink: random(drinks).name,
+    syrup: random(syrups).name,
+    temperature: random(temperatures).name,
+    milk: random(milks).name,
   }
-  // orderRecieved.push(order)
+  orderDisplayStartedAt = millis();
   console.log(order)
+  // generateTakingOrder()
+
 }
+// function generateCustomer() {
+//   for (let drinkChoice of drinks) {
+//     if (generateTakingOrder(drinkChoice)) { }
+//   }
+//   for (let syru of syrups) { }
+//   for (let temp of temperatures) { }
+//   for (let milk of milks) { }
+
+
+// }
+function generateCustomerOrder() {
+  push();
+  fill("#ffffff");
+  stroke("#f49600");
+  strokeWeight(3);
+  rect(box.x, box.y, box.width, box.height, 25);
+  noStroke();
+  textSize(23);
+  fill("#f5dc00f4");
+  text(
+    `Can I have ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}?`,
+    box.x + 18,
+    box.y + 20,
+    box.width - 36
+  );
+  pop();
+}
+
+function generatePositiveResponse() {
+
+  if (checkOverlap(customer)) {
+
+    if (hand.drink === order.drink && hand.syrup === order.syrup && hand.milk === order.milk && hand.temperature === order.temperature) {
+      push();
+      fill("#ffffff");
+      stroke("#f49600");
+      strokeWeight(3);
+      rect(box.x, box.y, box.width, box.height, 25);
+      noStroke();
+      textSize(23);
+      fill("#f5dc00f4");
+      text(
+        `thanks dumbass`,
+        box.x + 18,
+        box.y + 20,
+        box.width - 36
+      );
+      pop();
+
+      console.log("Thanks for selecting the right order, have a good day!")
+    }
+    else {
+      console.log("not my order")
+    }
+  }
+}
+// push();
+// fill("#ffffff");
+// stroke("#f49600");
+// strokeWeight(3);
+// rect(box.x, box.y, box.width, box.height, 25);
+// noStroke();
+// textSize(23);
+// fill("#f5dc00f4");
+// text(
+//   `thanks dumbass`,
+//   box.x + 18,
+//   box.y + 20,
+//   box.width - 36
+// );
+// pop();
+
 
 async function setup() {
   // Create the canvas
@@ -122,6 +219,9 @@ function draw() {
 
   background(bg);
 
+  text(hand.drink, 100, 100)
+  text(hand.syrup, 140, 100)
+
 
 
   drawCustomer();
@@ -130,6 +230,9 @@ function draw() {
   drawSyrups();
   drawtemperature();
   drawMilk();
+  if (millis() - orderDisplayStartedAt < orderDisplayDuration) {
+    generateCustomerOrder();
+  }
 
 }
 
@@ -139,17 +242,18 @@ function draw() {
 function mousePressed() {
   //this presses the ingredients and puts it in your hand
   selectIngredient()
+  console.log(hand)
   //this gives the customer the order and makes sure its the right one
   selectCustomer()
-
+  generatePositiveResponse()
 }
 function selectIngredient() {
   //checks if the selected ingredient is the same one as the one the customer wanted
   for (let drinkChoice of drinks) {
     if (checkOverlap(drinkChoice)) {
-      // if (drinkChoice === ) {
       //   console.log("you chose the right drink!")
       console.log(drinkChoice.name)
+      hand.drink = drinkChoice.name
     }
 
   };
@@ -160,6 +264,7 @@ function selectIngredient() {
     if (checkOverlap(syru)) {
 
       console.log(syru.name)
+      hand.syrup = syru.name
     };
 
 
@@ -169,12 +274,14 @@ function selectIngredient() {
     //checks if the selected ingredient is the same one as the one the customer wanted
     if (checkOverlap(temp)) {
       console.log(temp.name)
+      hand.temperature = temp.name
     }
   }
   for (let milk of milks) {
     //checks if the selected ingredient is the same one as the one the customer wanted
     if (checkOverlap(milk)) {
       console.log(milk.name)
+      hand.milk = milk.name
     }
   }
 
@@ -184,18 +291,20 @@ function selectIngredient() {
 
 
 function selectCustomer() {
-
+  //checks if the customer order is the same one as the one the ones we selected
   if (checkOverlap(customer)) {
 
     if (hand === undefined) {
       console.log("Please select ingredient first!")
     }
-    else if (hand !== correctOrder) {
-      console.log("That's not my order!")
-    }
-    else if (hand === correctOrder) {
+
+    else if (hand.drink === order.drink && hand.syrup === order.syrup && hand.milk === order.milk && hand.temperature === order.temperature) {
       console.log("Thanks for selecting the right order, have a good day!")
+
       generateOrder();
+    }
+    else {
+      console.log("not my order")
     }
   }
 }
