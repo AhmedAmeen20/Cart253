@@ -7,12 +7,6 @@
  * 
  * 
  */
-
-// The speech itself as an array of strings
-
-
-
-
 const coffee = {
   name: "coffee",
   x: 200,
@@ -105,7 +99,13 @@ let correctTemp;
 let correctMilk;
 let bg = undefined;
 let table
-let money = 1000;
+let money = 154;
+let count = 0
+
+let drinkTimer = undefined;
+let timer = false;
+let brewed = false;
+
 //this one tracks the seconds for ordering (it takes 5 seconds)
 const orderDisplayDuration = 5000;
 let orderDisplayStartedAt = 0;
@@ -114,6 +114,8 @@ let orderDisplayStartedAt = 0;
 const orderPozResDuration = 3000;
 let orderPozResStartedAt = 0;
 let showingPositiveResponse = false;
+
+//this one tracks the seconds for a negative response
 const orderNegResDuration = 3000;
 let orderNegResStartedAt = 0;
 let showingNegativeResponse = false;
@@ -139,17 +141,8 @@ function generateOrder() {
   console.log(order)
 
 }
-// function generateCustomer() {
-//   for (let drinkChoice of drinks) {
-//     if (generateTakingOrder(drinkChoice)) { }
-//   }
-//   for (let syru of syrups) { }
-//   for (let temp of temperatures) { }
-//   for (let milk of milks) { }
-
-
-// }
 function generateCustomerOrder() {
+  // This generates the order in real text so you can see
   push();
   fill("#ffffff");
   stroke("#f49600");
@@ -168,6 +161,7 @@ function generateCustomerOrder() {
 }
 
 function generatePositiveResponse() {
+  // this generates a good response if you get the order right
   push();
   fill("#ffffff");
   stroke("#f49600");
@@ -185,16 +179,17 @@ function generatePositiveResponse() {
   pop();
 }
 function generateNegativeResponse() {
+  // this generates a bad response if you get the order wrong
   push();
   fill("#ffffff");
   stroke("#f49600");
   strokeWeight(3);
   rect(box.x, box.y, box.width, box.height, 25);
   noStroke();
-  textSize(23);
+  textSize(20);
   fill("#f5dc00f4");
   text(
-    `not my order dumass`,
+    `not my order dumass my order was ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}`,
     box.x + 18,
     box.y + 20,
     box.width - 36
@@ -202,7 +197,11 @@ function generateNegativeResponse() {
   pop();
 }
 
+function events() {
+  if (count = 5) {
 
+  }
+}
 
 async function setup() {
   // Create the canvas
@@ -218,7 +217,15 @@ function draw() {
 
   background(bg);
 
-
+  textSize(30)
+  stroke("#592401")
+  fill("#fffb00")
+  text("Money: " + money, 10, 35)
+  stroke("#fffb00")
+  strokeWeight(3)
+  fill("#592401")
+  textSize(20)
+  text("Customers: " + count, 10, 65)
 
   drawHandInventory()
 
@@ -235,6 +242,10 @@ function draw() {
     }
     else {
       showingNegativeResponse = false;
+      hand.drink = undefined;
+      hand.syrup = undefined;
+      hand.temperature = undefined;
+      hand.milk = undefined;
     }
   }
   if (showingPositiveResponse) {
@@ -254,6 +265,22 @@ function draw() {
     generateCustomerOrder();
   }
 
+
+  if (timer) {
+    textSize(50)
+    fill("#2b6800")
+    stroke("#fcde65")
+    text(drinkTimer, 220, 300);
+    if (frameCount % 60 == 0 && drinkTimer > 0) {
+      drinkTimer--;
+    }
+    if (drinkTimer == 0) {
+      brewed = true
+      drinkTimer = undefined;
+      timer = false;
+      console.log(brewed)
+    }
+  }
 }
 
 
@@ -268,44 +295,54 @@ function selectIngredient() {
   //checks if the selected ingredient is the same one as the one the customer wanted
   for (let drinkChoice of drinks) {
     if (checkOverlap(drinkChoice)) {
-      //   console.log("you chose the right drink!")
-      console.log(drinkChoice.name)
-      hand.drink = drinkChoice.name
+      if (brewed !== true) {
+        drinkTimer = 5
+        timer = true
+        hand.drink = drinkChoice.name
+
+      }
+      if (brewed) {
+        hand.drink = drinkChoice.name
+      }
+
     }
+    //   console.log("you chose the right drink!")
+
 
   };
-
 
   for (let syru of syrups) {
     //checks if the selected ingredient is the same one as the one the customer wanted
     if (checkOverlap(syru)) {
+      if (brewed) {
+        console.log(brewed)
+        console.log(syru.name)
+        hand.syrup = syru.name
+      }
 
-      console.log(syru.name)
-      hand.syrup = syru.name
     };
-
-
   }
 
   for (let temp of temperatures) {
     //checks if the selected ingredient is the same one as the one the customer wanted
     if (checkOverlap(temp)) {
-      console.log(temp.name)
-      hand.temperature = temp.name
+      if (brewed) {
+        console.log(temp.name)
+        hand.temperature = temp.name
+      }
     }
   }
+
   for (let milk of milks) {
     //checks if the selected ingredient is the same one as the one the customer wanted
     if (checkOverlap(milk)) {
-      console.log(milk.name)
-      hand.milk = milk.name
+      if (brewed) {
+        console.log(milk.name)
+        hand.milk = milk.name
+      }
     }
   }
-
-
 }
-
-
 
 function selectCustomer() {
   //checks if the customer order is the same one as the one the ones we selected
@@ -315,18 +352,24 @@ function selectCustomer() {
       console.log("Please finish ingredients first!")
       orderNegResStartedAt = millis();
       showingNegativeResponse = true;
+      money -= floor(random(20))
     }
 
     else if (hand.drink === order.drink && hand.syrup === order.syrup && hand.milk === order.milk && hand.temperature === order.temperature) {
       console.log("Thanks for selecting the right order, have a good day!")
       orderPozResStartedAt = millis();
       showingPositiveResponse = true;
+      brewed = false
+      money += floor(random(20))
+      count += 1
+      console.log(count)
     }
     else {
       // orderPozResStartedAt = millis();
       // generatePositiveResponse();
       orderNegResStartedAt = millis();
       showingNegativeResponse = true;
+      money -= floor(random(20))
       console.log("not my order")
     }
   }
