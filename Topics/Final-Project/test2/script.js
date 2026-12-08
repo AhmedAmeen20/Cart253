@@ -9,67 +9,67 @@
  */
 const coffee = {
   name: "coffee",
-  x: 200,
+  x: 170,
   y: 400,
-  size: 40,
-  fill: "#8f3e00",
+  size: 160,
+  fill: "#8f3e0000",
 };
 
 const tea = {
   name: "tea",
-  x: 250,
-  y: 400,
-  size: 40,
-  fill: "beige",
+  x: 330,
+  y: 340,
+  size: 80,
+  fill: "#fff56500",
 
 };
 
 const caramel = {
   name: "caramel",
-  x: 250,
-  y: 330,
+  x: 300,
+  y: 430,
   size: 40,
-  fill: "#f68300",
+  fill: "#f6830000",
 };
 
 const hazelnut = {
   name: "hazelnut",
-  x: 250,
-  y: 370,
+  x: 350,
+  y: 430,
   size: 40,
-  fill: "#e7ff71",
+  fill: "#e7ff7100",
 };
 
 const ice = {
   name: "ice",
-  x: 50,
-  y: 370,
-  size: 40,
-  fill: "#88d3ff",
+  x: 30,
+  y: 530,
+  size: 50,
+  fill: "#88d3ff00",
 };
 
 const hot = {
   name: "hot",
-  x: 50,
-  y: 320,
-  size: 40,
-  fill: "#ff0000",
+  x: 90,
+  y: 550,
+  size: 55,
+  fill: "#ff000000",
 };
 
 const cow = {
   name: "cow milk",
-  x: 200,
-  y: 340,
-  size: 40,
-  fill: "white"
+  x: 255,
+  y: 500,
+  size: 75,
+  fill: "#8d000000"
 
 };
 const oat = {
   name: "oat milk",
-  x: 200,
-  y: 370,
-  size: 40,
-  fill: "yellow"
+  x: 345,
+  y: 500,
+  size: 60,
+  fill: "#df000000"
 
 };
 
@@ -97,8 +97,16 @@ let correctDrink
 let correctSyrup
 let correctTemp;
 let correctMilk;
+
 let bg = undefined;
 let table
+let esp
+let dairyJuice
+let cashier
+let teaa
+let temps
+let flavour
+
 let money = 154;
 let count = 0
 
@@ -209,6 +217,12 @@ async function setup() {
 
   bg = loadImage('assets/images/cafeBG.png');
   table = loadImage('assets/images/table.png')
+  esp = loadImage('assets/images/esp.png')
+  dairyJuice = loadImage('assets/images/milks.png')
+  cashier = loadImage('assets/images/cashier.png')
+  teaa = loadImage('assets/images/tea.png')
+  temps = loadImage('assets/images/temp.png')
+  flavour = loadImage('assets/images/syrups.png')
   // Create the ball
   generateOrder();
 }
@@ -231,6 +245,12 @@ function draw() {
 
   drawCustomer();
   image(table, 0, 0);
+  image(teaa, 0, 0);
+  image(esp, 0, 0);
+  image(cashier, 0, 0);
+  image(temps, 0, 0);
+  image(flavour, 0, 0);
+  image(dairyJuice, 0, 0);
   drawDrinks();
   drawSyrups();
   drawtemperature();
@@ -304,11 +324,7 @@ function selectIngredient() {
       if (brewed) {
         hand.drink = drinkChoice.name
       }
-
     }
-    //   console.log("you chose the right drink!")
-
-
   };
 
   for (let syru of syrups) {
@@ -348,14 +364,14 @@ function selectCustomer() {
   //checks if the customer order is the same one as the one the ones we selected
   if (checkOverlap(customer) && !showingPositiveResponse && !showingNegativeResponse) {
 
-    if (hand.drink === undefined || hand.syrup === undefined || hand.milk === undefined || hand.temperature === undefined) {
-      console.log("Please finish ingredients first!")
-      orderNegResStartedAt = millis();
-      showingNegativeResponse = true;
-      money -= floor(random(20))
-    }
+    // if (hand.drink === undefined || hand.syrup === undefined || hand.milk === undefined || hand.temperature === undefined) {
+    //   console.log("Please finish ingredients first!")
+    //   orderNegResStartedAt = millis();
+    //   showingNegativeResponse = true;
+    //   money -= floor(random(20))
+    // }
 
-    else if (hand.drink === order.drink && hand.syrup === order.syrup && hand.milk === order.milk && hand.temperature === order.temperature) {
+    if (hand.drink === order.drink && hand.syrup === order.syrup && hand.milk === order.milk && hand.temperature === order.temperature) {
       console.log("Thanks for selecting the right order, have a good day!")
       orderPozResStartedAt = millis();
       showingPositiveResponse = true;
