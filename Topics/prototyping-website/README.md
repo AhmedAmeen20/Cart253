@@ -136,3 +136,8 @@ https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%206/Girrafe's%20ba
 ## SeaKrak Cafe!
 
 ![Project Screenshot](images/seakrak.png)
+
+https://ahmedameen20.github.io/Cart253/Topics/Final-Project/SeaKrak%20Cafe/
+
+https://github.com/AhmedAmeen20/Cart253/tree/main/Topics/Final-Project/SeaKrak%20Cafe
+
