@@ -4,11 +4,11 @@
 
 Tracking my journal: [Weekly journal](journal.md)
 
-## Welcome to Ahmed's Creative Comp Gallery! 
+## Welcome to the Grand oppening of Ahmed's Creative Comp Gallery! 
 ### Here we will be displaying and documenting *Ahmed*'s creative projects!
+*The gallery is open to the public because it is the end of this semester!*
+Have fun looking around at my projects!
 
-![Project Screenshot](images/coming.jpeg)
-*The gallery will be open to the public in the end of this semester.*
 
 
 # First look
@@ -140,4 +140,3 @@ https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%206/Girrafe's%20ba
 https://ahmedameen20.github.io/Cart253/Topics/Final-Project/SeaKrak%20Cafe/
 
 https://github.com/AhmedAmeen20/Cart253/tree/main/Topics/Final-Project/SeaKrak%20Cafe
-
