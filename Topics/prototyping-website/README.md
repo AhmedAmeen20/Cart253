@@ -128,3 +128,11 @@ https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%206/Barista%20game
 https://ahmedameen20.github.io/Cart253/Topics/Week%206/Girrafe's%20back/
 
 https://github.com/AhmedAmeen20/Cart253/blob/main/Topics/Week%206/Girrafe's%20back/js/script.js
+
+# The Final Project
+
+[Final Project journal](finalJournal.md)
+
+## SeaKrak Cafe!
+
+![Project Screenshot](images/seakrak.png)

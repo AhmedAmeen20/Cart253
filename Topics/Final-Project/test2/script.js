@@ -84,7 +84,7 @@ const customer = {
   x: 650,
   y: 260,
   size: 200,
-  fill: "pink",
+  fill: "#ffa3f900",
   name: "omar",
 };
 // all the necessary consts to make the drinks
@@ -110,6 +110,7 @@ let cashier
 let teaa
 let temps
 let flavour
+let customer1
 
 //the sounds
 let bell
@@ -251,6 +252,7 @@ async function setup() {
   teaa = loadImage('assets/images/tea.png')
   temps = loadImage('assets/images/temp.png')
   flavour = loadImage('assets/images/syrups.png')
+  customer1 = loadImage('assets/images/customer1.png')
 
 
   await preload();
@@ -280,6 +282,7 @@ function draw() {
   drawHandInventory()
 
   drawCustomer();
+  image(customer1, 0, 0);
   image(table, 0, 0);
   image(teaa, 0, 0);
   image(esp, 0, 0);
