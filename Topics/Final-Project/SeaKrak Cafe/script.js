@@ -129,6 +129,9 @@ let count = 0
 //these variables handle time
 let drinkTimer = undefined;
 let timer = false;
+
+//this one checks if you selected coffee or tea, if not you wont be able to choose anything else
+// you have to start with either the 2
 let brewed = false;
 
 //this one tracks the seconds for ordering (it takes 5 seconds)
@@ -223,6 +226,7 @@ function generateNegativeResponse() {
 }
 
 function events() {
+  //i wanna do events here
   if (count = 5) {
 
   }
@@ -263,9 +267,8 @@ async function setup() {
 }
 
 function draw() {
-
+  // add background and the money and customer counts
   background(bg);
-
   textSize(30)
   stroke("#592401")
   fill("#fffb00")
@@ -279,8 +282,11 @@ function draw() {
 
   // orderName = random(orderData.custom) + " "
 
+  // this shows you what you pressed on display
   drawHandInventory()
 
+
+  // this shows the art i drew in real time, though they dont interact
   drawCustomer();
   image(customer1, 0, 0);
   image(table, 0, 0);
@@ -295,6 +301,7 @@ function draw() {
   drawtemperature();
   drawMilk();
 
+  // when the millis is activated, it displays a message for 3 seconds than dissappears
   if (showingNegativeResponse) {
     if (millis() - orderNegResStartedAt < orderNegResDuration) {
       generateNegativeResponse();
@@ -307,6 +314,7 @@ function draw() {
       hand.milk = undefined;
     }
   }
+  // when the millis is activated, it displays a message for 3 seconds than dissappears
   if (showingPositiveResponse) {
     if (millis() - orderPozResStartedAt < orderPozResDuration) {
       generatePositiveResponse();
@@ -320,11 +328,14 @@ function draw() {
       generateOrder();
     }
   }
+  // when the millis is activated, it displays a message for 5 seconds than dissappears
   else if (millis() - orderDisplayStartedAt < orderDisplayDuration) {
     generateCustomerOrder();
   }
 
 
+  // if clicked on (drinks) meaning either coffee or tea, you wait 5 seconds before being able to press anything else
+  // also you cant begin preapring a drink without either beginning with coffee or tea
   if (timer) {
     textSize(50)
     fill("#2b6800")
@@ -347,19 +358,23 @@ function draw() {
 function mousePressed() {
   //this presses the ingredients and puts it in your hand
   selectIngredient()
+
   //this gives the customer the order and makes sure its the right one
   selectCustomer()
 }
 function selectIngredient() {
-  //checks if the selected ingredient is the same one as the one the customer wanted
+  // selects the ingredient in which you pressed
   for (let drinkChoice of drinks) {
     if (checkOverlap(drinkChoice)) {
+      //this activates the 5 second timer before making the drinks
       if (brewed !== true) {
         drinkTimer = 5
         timer = true
         hand.drink = drinkChoice.name
         coffeePour.play();
       }
+      // because it is very complicated, when u get the order wrong the you will be able to select coffe or tea
+      // without the delay this time
       if (brewed) {
         hand.drink = drinkChoice.name
       }
@@ -367,7 +382,7 @@ function selectIngredient() {
   };
 
   for (let syru of syrups) {
-    //checks if the selected ingredient is the same one as the one the customer wanted
+    // selects the ingredient in which you pressed
     if (checkOverlap(syru)) {
       if (brewed) {
         console.log(brewed)
@@ -380,7 +395,7 @@ function selectIngredient() {
   }
 
   for (let temp of temperatures) {
-    //checks if the selected ingredient is the same one as the one the customer wanted
+    // selects the ingredient in which you pressed
     if (checkOverlap(temp)) {
       if (brewed) {
         console.log(temp.name)
@@ -390,7 +405,7 @@ function selectIngredient() {
   }
 
   for (let milk of milks) {
-    //checks if the selected ingredient is the same one as the one the customer wanted
+    // selects the ingredient in which you pressed
     if (checkOverlap(milk)) {
       if (brewed) {
         console.log(milk.name)
@@ -402,7 +417,8 @@ function selectIngredient() {
 }
 
 function selectCustomer() {
-  //checks if the customer order is the same one as the one the ones we selected
+  // checks if the customer order is the same one as the one the ones you selected
+  // and activates either the positive or negative response from the customer
   if (checkOverlap(customer) && !showingPositiveResponse && !showingNegativeResponse) {
 
     // if (hand.drink === undefined || hand.syrup === undefined || hand.milk === undefined || hand.temperature === undefined) {
@@ -412,6 +428,7 @@ function selectCustomer() {
     //   money -= floor(random(20))
     // }
 
+    //checks if the customer order is the same one as the one the ones you selected
     if (hand.drink === order.drink && hand.syrup === order.syrup && hand.milk === order.milk && hand.temperature === order.temperature) {
       console.log("Thanks for selecting the right order, have a good day!")
       orderPozResStartedAt = millis();
@@ -433,6 +450,7 @@ function selectCustomer() {
   }
 }
 
+// checks overlap
 function checkOverlap(element) {
   const d = dist(mouseX, mouseY, element.x, element.y);
   const overlap = (d < element.size / 2);
@@ -440,6 +458,8 @@ function checkOverlap(element) {
   return overlap;
 }
 
+
+// all the draw functions here, the circles, the orders, the text bubble etc
 function drawOrder() {
   for (let i = 0; i <= orders.length - 1; i++) {
     push();
@@ -450,8 +470,6 @@ function drawOrder() {
   }
 
 }
-
-
 function drawCustomer() {
   push();
   noStroke();
