@@ -1,0 +1,5 @@
+{
+    "custom": [
+        "Can I have ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}?"
+    ]
+}

@@ -118,7 +118,7 @@ let syrupSplat
 let milkPour
 
 //json files
-let customOrders
+// let orderData
 
 // digit variables
 let money = 154;
@@ -195,7 +195,7 @@ function generatePositiveResponse() {
   textSize(23);
   fill("#f5dc00f4");
   text(
-    `thanks dumbass`,
+    `thanks dumass`,
     box.x + 18,
     box.y + 20,
     box.width - 36
@@ -213,7 +213,7 @@ function generateNegativeResponse() {
   textSize(20);
   fill("#f5dc00f4");
   text(
-    `not my order dumass my order was ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}`,
+    `not my order dumass, my order was ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}`,
     box.x + 18,
     box.y + 20,
     box.width - 36
@@ -228,6 +228,8 @@ function events() {
 }
 async function preload() {
 
+  //load data
+  // orderData = await loadJSON("assets/data/customOrders.json");
 
   //load the sounds
   coffeePour = await loadSound('assets/sounds/drink.wav');
@@ -271,6 +273,9 @@ function draw() {
   fill("#592401")
   textSize(20)
   text("Customers: " + count, 10, 65)
+
+
+  // orderName = random(orderData.custom) + " "
 
   drawHandInventory()
 
