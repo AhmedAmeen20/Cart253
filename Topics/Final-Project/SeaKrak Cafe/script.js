@@ -199,7 +199,7 @@ function generatePositiveResponse() {
   textSize(23);
   fill("#f5dc00f4");
   text(
-    `thanks dumass`,
+    `thanks dummy`,
     box.x + 18,
     box.y + 20,
     box.width - 36
@@ -217,7 +217,7 @@ function generateNegativeResponse() {
   textSize(20);
   fill("#f5dc00f4");
   text(
-    `not my order dumass, my order was ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}`,
+    `not my order dummy, my order was ${order.drink} with\n${order.syrup}, ${order.milk}, and\n${order.temperature}`,
     box.x + 18,
     box.y + 20,
     box.width - 36
