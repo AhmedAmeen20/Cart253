@@ -87,17 +87,21 @@ const customer = {
   fill: "pink",
   name: "omar",
 };
+// all the necessary consts to make the drinks
 drinks = [coffee, tea];
 syrups = [caramel, hazelnut];
 temperatures = [ice, hot];
 milks = [cow, oat];
 customers = [customer];
+
+//these variables check if its the correct order the customer wants
 let order = undefined
 let correctDrink
 let correctSyrup
 let correctTemp;
 let correctMilk;
 
+// the images
 let bg = undefined;
 let table
 let esp
@@ -107,9 +111,21 @@ let teaa
 let temps
 let flavour
 
+//the sounds
+let bell
+let coffeePour
+let syrupSplat
+let milkPour
+
+//json files
+let customOrders
+
+// digit variables
 let money = 154;
 let count = 0
 
+
+//these variables handle time
 let drinkTimer = undefined;
 let timer = false;
 let brewed = false;
@@ -210,11 +226,21 @@ function events() {
 
   }
 }
+async function preload() {
 
+
+  //load the sounds
+  coffeePour = await loadSound('assets/sounds/drink.wav');
+  bell = await loadSound('assets/sounds/bell.mp3');
+  milkPour = await loadSound('assets/sounds/milk.wav');
+  syrupSplat = await loadSound('assets/sounds/syrup.mp3');
+
+}
 async function setup() {
   // Create the canvas
   createCanvas(800, 600);
 
+  //load the images
   bg = loadImage('assets/images/cafeBG.png');
   table = loadImage('assets/images/table.png')
   esp = loadImage('assets/images/esp.png')
@@ -223,7 +249,12 @@ async function setup() {
   teaa = loadImage('assets/images/tea.png')
   temps = loadImage('assets/images/temp.png')
   flavour = loadImage('assets/images/syrups.png')
-  // Create the ball
+
+
+  await preload();
+
+
+  // CREATE THE BALL
   generateOrder();
 }
 
@@ -319,7 +350,7 @@ function selectIngredient() {
         drinkTimer = 5
         timer = true
         hand.drink = drinkChoice.name
-
+        coffeePour.play();
       }
       if (brewed) {
         hand.drink = drinkChoice.name
@@ -334,6 +365,7 @@ function selectIngredient() {
         console.log(brewed)
         console.log(syru.name)
         hand.syrup = syru.name
+        syrupSplat.play();
       }
 
     };
@@ -355,6 +387,7 @@ function selectIngredient() {
       if (brewed) {
         console.log(milk.name)
         hand.milk = milk.name
+        milkPour.play();
       }
     }
   }
@@ -378,6 +411,7 @@ function selectCustomer() {
       brewed = false
       money += floor(random(20))
       count += 1
+      bell.play();
       console.log(count)
     }
     else {
